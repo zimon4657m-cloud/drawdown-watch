@@ -128,6 +128,25 @@ dialog h2{font-size:15px;margin:0 0 10px}
 </style>
 </head>
 <body>
+<div id="pw-gate" style="position:fixed;inset:0;z-index:99999;background:#0c1a2a;color:#e8f1f8;display:flex;align-items:center;justify-content:center;font-family:-apple-system,'Hiragino Sans',sans-serif">
+<div style="text-align:center;padding:24px;max-width:320px;width:100%">
+<div style="font-size:20px;font-weight:700;margin-bottom:8px">高値下落率ウォッチ</div>
+<div style="font-size:13px;opacity:.75;margin-bottom:20px">限定公開中です。パスワードを入力してください。</div>
+<input id="pw-input" type="password" placeholder="パスワード" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ffffff33;background:#13283c;color:#e8f1f8;font-size:16px;box-sizing:border-box">
+<button id="pw-btn" style="width:100%;margin-top:12px;padding:12px;border-radius:10px;border:none;background:#2f86d8;color:#fff;font-size:16px;font-weight:700">ひらく</button>
+<div id="pw-err" style="font-size:13px;color:#ff7d8e;margin-top:12px;min-height:18px"></div>
+</div></div>
+<script>
+(function(){var H='b390b0056a3b6fcaca8f631ba2feb195641664c7cfd11dd27d11d153fc251db9';
+if(sessionStorage.getItem('dw-unlocked')==='1'){document.getElementById('pw-gate').remove();return;}
+async function check(){var v=document.getElementById('pw-input').value;
+var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
+var hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+if(hex===H){sessionStorage.setItem('dw-unlocked','1');document.getElementById('pw-gate').remove();}
+else{document.getElementById('pw-err').textContent='パスワードが違います。';}}
+document.getElementById('pw-btn').addEventListener('click',check);
+document.getElementById('pw-input').addEventListener('keydown',function(e){if(e.key==='Enter')check();});})();
+</script>
 <main>
 <header class="hero" id="hero">
   <svg class="art" id="fireArt" aria-hidden="true"></svg>
